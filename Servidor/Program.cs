@@ -18,7 +18,7 @@
 //   POST /api/trazabilidad              guarda una planilla de la página trasavilidad.html
 //   PUT  /api/trazabilidad/{id}         guarda los cambios de una planilla ya guardada
 //
-// Al encenderse ejecuta Accesorios/base_datos.sql y Formulas/base_datos.sql para crear las tablas que falten.
+// Al encenderse ejecuta los scripts de Facturacion, Accesorios y Formulas para preparar las tablas.
 
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.FileProviders;
@@ -619,11 +619,11 @@ async Task<IResult> GuardarTrazabilidad(TrazabilidadDto t, int? idExistente)
 app.Run();
 
 
-// Al encender el servidor ejecuta Accesorios/base_datos.sql y Formulas/base_datos.sql (en ese orden):
-// crean las tablas y columnas que falten. Los scripts no borran datos y se pueden ejecutar muchas veces.
+// Al encender el servidor ejecuta los scripts de Facturacion, Accesorios y Formulas:
+// crean o actualizan las tablas necesarias sin borrar datos.
 async Task PrepararTablas()
 {
-    foreach (var carpeta in new[] { "Accesorios", "Formulas" })
+    foreach (var carpeta in new[] { "Facturacion", "Accesorios", "Formulas" })
     {
         var archivo = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "..", carpeta, "base_datos.sql"));
         try

@@ -26,6 +26,8 @@ Cuando aparezca `Now listening on: http://localhost:5001`, abra en el navegador:
 
 Deje la terminal abierta mientras usa la página. Para apagar el servidor presione `Ctrl + C`.
 
+Al iniciar, el servidor ejecuta los scripts de `Facturacion`, `Accesorios` y `Formulas` para crear o actualizar las tablas requeridas sin borrar los datos existentes.
+
 > Abra la página siempre desde http://localhost:5001. Si abre el archivo
 > Facturacion.html con doble clic, el botón Guardar no podrá conectarse.
 
